@@ -1,0 +1,30 @@
+Containerization in DevOps - Lab 3: Exploring Linux File Systems
+Name: Aashwin Anand
+
+1. Directory Inspection (/bin, /dev, /proc, /home, /usr) [Ref: 01_bin_dev_proc_usr.png]
+- /bin: Symlinked to /usr/bin; contains essential user command binaries (ls, cat, bash, cp).
+- /dev: Contains character (c) and block (b) device files representing hardware and virtual devices (console, null, tty, disk).
+- /proc: Virtual filesystem (procfs) exposing live kernel parameters and running process IDs directly from RAM.
+- /home: Stores user home directories and personal configuration files.
+- /usr: Contains multi-user utilities, system libraries, binaries (/usr/bin), and shared documentation.
+
+2. Mounted & Virtual File Systems [Ref: 02_findmnt_count.png]
+- Using `findmnt` and `findmnt | wc -l`, all mounted filesystems under root (/) were listed and counted.
+- Key virtual filesystems observed: proc (procfs), sysfs, tmpfs, devtmpfs, devpts, and cgroup2, which reside in memory rather than physical disk partitions.
+
+3. /media Mount Point [Ref: 03_media_device.png]
+- /media serves as the standard mount directory for removable media (USB drives, optical discs).
+- In WSL2, Windows host drives mount automatically under /mnt/c, while removable/loopback devices can be manually mounted under /media.
+
+4. Disk Free (df) Analysis [Ref: 04_df_human_readable.png]
+- Executed `df -hT` to display filesystem types (ext4, tmpfs, 9p/drvfs), total size, used space, available space, and mount points in human-readable units.
+
+5. /mnt Temporary Filesystem Lifecycle [Ref: 05_mnt_mount_lifecycle.png]
+- /mnt is used for temporarily mounting filesystems.
+- Mounted a 100MB in-memory `tmpfs` filesystem at `/mnt/temp_fs` and verified available space via `df -hT`.
+- Created a 10MB file inside `/mnt/temp_fs`, confirming available space decreased accordingly and `/mnt/temp_fs` appeared in the global `df -hT` list.
+- Unmounted `/mnt/temp_fs` using `umount` and verified via `df -hT` that it was cleanly removed.
+
+6. /proc File System (CPU & Memory) [Ref: 06_proc_cpu_mem.png]
+- Filtered `/proc` for entries containing 'cpu' or 'mem', identifying `cpuinfo`, `meminfo`, `iomem`, and `vmstat`.
+- Inspected `/proc/cpuinfo` (processor architecture, cores, cache size) and `/proc/meminfo` (MemTotal, MemFree, MemAvailable).
